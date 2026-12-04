@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Registration</title>
+</head>
+
+<body>
+
+    <header>
+        <img align="left" hspace="12" alt="Chitkara University logo" width="90" height="88" src="https://newapi.learntechww.com/college_icon/logo1733989968823.jpg">
+        <h1>Student Registration Form</h1>
+        <h3>Department of Computer Science and Engineering</h3>
+        <br clear="all">
+    </header>
+    <hr>
+
+    <main>
+
+        <section>
+            <table width="100%" cellpadding="4">
+                <tr>
+                    <td width="50%" valign="top">
+                        <h3><u>Instructions</u></h3>
+                        <ol>
+                            <li>Enter your details exactly as they appear in your certificates.</li>
+                            <li>Use a valid email address and a phone number you check regularly.</li>
+                            <li>Choose a password of at least 6 characters.</li>
+                            <li>Check everything, then click <b>Register</b>.</li>
+                        </ol>
+                    </td>
+                    <td valign="top">
+                        <h3><u>Documents Required</u></h3>
+                        <ul>
+                            <li>Class 10th and 12th mark sheets</li>
+                            <li>Recent passport-size photograph</li>
+                            <li>Valid photo ID (Aadhaar card or similar)</li>
+                            <li>Transfer or migration certificate</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </section>
+        <hr>
+
+        <form>
+            <!-- Four fieldsets in a 2 x 2 table so the page has no wasted space -->
+            <table width="100%" cellpadding="4">
+                <tr>
+                    <td width="50%" valign="top">
+
+                        <fieldset>
+                            <legend><b>Personal Information</b></legend>
+                            <p><label>Full Name *: <input type="text" name="name" required></label></p>
+                            <p><label>Father's Name: <input type="text" name="father"></label></p>
+                            <p><label>Email *: <input type="email" name="email" required></label></p>
+                            <p><label>Password *: <input type="password" name="password" minlength="6" required></label></p>
+                            <p><label>Date of Birth: <input type="date" name="dob"></label></p>
+                            <p>Gender:
+                                <label><input type="radio" name="gender" value="Male"> Male</label>
+                                <label><input type="radio" name="gender" value="Female"> Female</label>
+                                <label><input type="radio" name="gender" value="Other"> Other</label>
+                            </p>
+                        </fieldset>
+
+                    </td>
+                    <td valign="top">
+
+                        <fieldset>
+                            <legend><b>Contact Information</b></legend>
+                            <p><label>Phone Number *: <input type="tel" name="phone" maxlength="10" required></label></p>
+                            <p><label>City: <input type="text" name="city"></label></p>
+                            <p><label>State:
+                                <select name="state">
+                                    <option value="">Choose a state</option>
+                                    <option>Punjab</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Delhi</option>
+                                    <option>Other</option>
+                                </select>
+                            </label></p>
+                            <p><label>Pincode: <input type="text" name="pincode" maxlength="6"></label></p>
+                            <p><label>Address:<br>
+                                <textarea name="address" rows="3" cols="35"></textarea>
+                            </label></p>
+                        </fieldset>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td valign="top">
+
+                        <!-- ACADEMIC INFORMATION: dropdowns, number, checkboxes-->
+                        <fieldset>
+                            <legend><b>Academic Information</b></legend>
+                            <p><label>Select Course *:
+                                <select name="course" required>
+                                    <option value="">Choose a course</option>
+                                    <option>CSE</option>
+                                    <option>IT</option>
+                                    <option>ECE</option>
+                                    <option>Mechanical Engineering</option>
+                                </select>
+                            </label></p>
+                            <p><label>Class 12th Percentage: <input type="number" name="percentage" min="0" max="100"></label></p>
+                            <p><label>Year of Admission:
+                                <select name="year">
+                                    <option>2026</option>
+                                    <option>2025</option>
+                                </select>
+                            </label></p>
+                            <p>Interests:
+                                <label><input type="checkbox" name="interest" value="Coding"> Coding</label>
+                                <label><input type="checkbox" name="interest" value="Gaming"> Gaming</label>
+                                <label><input type="checkbox" name="interest" value="Sports"> Sports</label>
+                                <label><input type="checkbox" name="interest" value="Music"> Music</label>
+                            </p>
+                        </fieldset>
+
+                    </td>
+                    <td valign="top">
+
+                        <!--ADDITIONAL INFORMATION: dropdown, file, textarea, checkbox-->
+                        <fieldset>
+                            <legend><b>Additional Information</b></legend>
+                            <p><label>How did you hear about us?
+                                <select name="source">
+                                    <option value="">Choose one</option>
+                                    <option>Friends or family</option>
+                                    <option>Social media</option>
+                                    <option>College website</option>
+                                    <option>Other</option>
+                                </select>
+                            </label></p>
+                            <p><label>Upload Photo: <input type="file" name="photo" accept="image/*"></label></p>
+                            <p><label>Why do you want to join?<br>
+                                <textarea name="reason" rows="3" cols="35"></textarea>
+                            </label></p>
+                        </fieldset>
+
+                    </td>
+                </tr>
+            </table>
+
+            <!--BUTTONS-->
+            <p align="center">
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear Form">
+            </p>
+        </form>
+    </main>
+
+
+</body>
+</html>
