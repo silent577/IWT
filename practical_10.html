@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Portal | Chitkara University</title>
+</head>
+
+<body bgcolor="#F4F7FB" link="#12345A" vlink="#12345A">
+
+<header>
+    <img src="chitkara_logo.jpeg" alt="Chitkara University logo" width="70" height="70" align="left">
+    <h1 align="center"><font color="#12345A">STUDENT PORTAL</font></h1>
+    <p align="center"><font color="#B71C1C" size="4"><b>Chitkara University, Punjab</b></font></p>
+    <br clear="all">
+</header>
+
+<hr color="#12345A" size="3">
+
+<nav aria-label="Main navigation" align="center">
+    <b>
+        <a href="#dashboard">Dashboard</a> &nbsp;|&nbsp;
+        <a href="#courses">My Courses</a> &nbsp;|&nbsp;
+        <a href="#request">Request Form</a> &nbsp;|&nbsp;
+        <a href="#feedback">Feedback</a>
+    </b>
+</nav>
+
+<hr color="#12345A" size="3">
+
+<main id="main">
+
+    <section id="dashboard" aria-labelledby="dash-h">
+        <h2 id="dash-h"><font color="#12345A">Dashboard</font></h2>
+        <p>
+            <b>Name:</b> Student Name<br>
+            <b>Roll No.:</b> 0000000000<br>
+            <b>Department:</b> Computer Science and Engineering
+        </p>
+        <button type="button">View Notices</button>
+    </section>
+
+    <hr color="#E31E24">
+
+    <section id="courses" aria-labelledby="courses-h">
+        <h2 id="courses-h"><font color="#12345A">My Courses</font></h2>
+        <table border="1" width="100%" cellpadding="8" cellspacing="0">
+            <caption align="left">Course attendance for the current semester</caption>
+            <tr bgcolor="#D5E3F5"><th scope="col">Course</th><th scope="col">Attendance</th></tr>
+            <tr><td>Web Technology</td><td align="center">88%</td></tr>
+            <tr><td>Structured Programming</td><td align="center">81%</td></tr>
+        </table>
+    </section>
+
+    <hr color="#E31E24">
+
+    <!-- Table used only for layout, so screen readers ignore its structure -->
+    <table role="presentation" width="100%" cellpadding="8">
+        <tr>
+            <td width="50%" valign="top">
+                <section id="request" aria-labelledby="request-h">
+                    <h2 id="request-h"><font color="#12345A">Request Form</font></h2>
+                    <form>
+                        <fieldset>
+                            <legend>Student details (all fields required)</legend>
+                            <p>
+                                <label for="name">Full Name:</label><br>
+                                <input id="name" size="30" autocomplete="name" placeholder="Enter your name" required>
+                            </p>
+                            <p>
+                                <label for="email">Email:</label><br>
+                                <input type="email" id="email" size="30" autocomplete="email" aria-describedby="email-hint" placeholder="name@example.com" required>
+                                <br><small id="email-hint">Use your college email address.</small>
+                            </p>
+                            <p>
+                                <label for="type">Request Type:</label><br>
+                                <select id="type" required>
+                                    <option value="">Select request</option>
+                                    <option>Bonafide Certificate</option>
+                                    <option>Fee Receipt</option>
+                                    <option>Leave Application</option>
+                                </select>
+                            </p>
+                            <button type="submit">Submit</button>
+                            <button type="reset">Clear</button>
+                        </fieldset>
+                    </form>
+                </section>
+            </td>
+            <td width="50%" valign="top">
+                <section id="feedback" aria-labelledby="feedback-h">
+                    <h2 id="feedback-h"><font color="#12345A">Feedback</font></h2>
+                    <form>
+                        <fieldset>
+                            <legend>Share your suggestions</legend>
+                            <p>
+                                <label for="comments">Your comments:</label><br>
+                                <textarea id="comments" rows="5" cols="35" placeholder="Type your feedback here" required></textarea>
+                            </p>
+                            <button type="submit">Send Feedback</button>
+                        </fieldset>
+                    </form>
+                </section>
+            </td>
+        </tr>
+    </table>
+
+</main>
+
+<hr color="#12345A" size="3">
+
+<footer align="center">
+    <p>
+        Chitkara University, Punjab, India | Developed by Toshan Sharma
+    </p>
+</footer>
+
+</body>
+</html>
