@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design and Media Queries</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; }
+    header { padding: 5vh 5vw; background: #172554; color: white; text-align: center; }
+    main { width: min(92%, 1100px); margin: 25px auto; }
+    h1 { font-size: clamp(1.6rem, 4vw, 3rem); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .item { background: #dbeafe; border: 1px solid #60a5fa; padding: 30px; border-radius: 8px; text-align: center; }
+    .viewport-demo { min-height: 35vh; padding: 4vw; background: #e0f2fe; margin-top: 20px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      main { width: 94%; }
+      .item { padding: 18px; }
+    }
+    @media print {
+      body { background: white; color: black; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Responsive Web Design</h1>
+    <p>Resize the browser window to see the layout change.</p>
+  </header>
+  <main>
+    <h2>Responsive Grid</h2>
+    <section class="grid">
+      <div class="item">Column 1</div>
+      <div class="item">Column 2</div>
+      <div class="item">Column 3</div>
+    </section>
+    <section class="viewport-demo">
+      <h2>Viewport Units</h2>
+      <p>This section uses vh and vw units. The heading uses clamp() for flexible font sizing.</p>
+    </section>
+    <p class="no-print">This note is hidden when the page is printed.</p>
+  </main>
+</body>
+</html>

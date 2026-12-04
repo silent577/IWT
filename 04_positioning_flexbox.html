@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Positioning and Flexbox</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .position-container { position: relative; height: 190px; border: 2px solid #64748b; padding: 10px; background: #f8fafc; }
+    .static-box { position: static; background: #dbeafe; padding: 10px; width: fit-content; }
+    .relative-box { position: relative; left: 20px; top: 8px; background: #bbf7d0; padding: 10px; width: fit-content; }
+    .absolute-box { position: absolute; right: 10px; bottom: 10px; background: #fde68a; padding: 10px; }
+    .fixed-note { position: fixed; right: 12px; bottom: 12px; background: #1d4ed8; color: white; padding: 10px; border-radius: 6px; }
+    .sticky-heading { position: sticky; top: 0; background: #fff; padding: 10px; border: 1px solid #ddd; }
+    .flex-container { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px; background: #e2e8f0; }
+    .flex-item { flex: 1 1 150px; padding: 25px; background: #2563eb; color: white; text-align: center; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>CSS Positioning and Flexbox</h1>
+  <h2>Positioning</h2>
+  <div class="position-container">
+    <div class="static-box">Static position</div>
+    <div class="relative-box">Relative position</div>
+    <div class="absolute-box">Absolute position</div>
+  </div>
+  <h2 class="sticky-heading">Flexbox Layout (scroll to see sticky heading behavior)</h2>
+  <div class="flex-container">
+    <div class="flex-item">Flex Item 1</div>
+    <div class="flex-item">Flex Item 2</div>
+    <div class="flex-item">Flex Item 3</div>
+  </div>
+  <p style="height: 450px;">Scroll space to demonstrate the fixed and sticky positioning examples.</p>
+  <div class="fixed-note">Fixed position</div>
+</body>
+</html>

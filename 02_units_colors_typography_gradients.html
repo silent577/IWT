@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Units, Colors, Typography and Gradients</title>
+  <style>
+    :root { font-size: 16px; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f7fb; color: #17324d; }
+    main { width: 85%; max-width: 950px; margin: 30px auto; }
+    .units { padding: 2rem; margin: 5vh auto; background: rgb(235, 242, 250); border: 2px solid hsl(210, 40%, 40%); }
+    .typography { font-size: 18px; font-weight: 600; line-height: 1.7; letter-spacing: .5px; word-spacing: 2px; text-align: justify; }
+    .linear { background: linear-gradient(to right, #2563eb, #7c3aed); color: white; padding: 28px; border-radius: 10px; }
+    .radial { background: radial-gradient(circle, #fff, #93c5fd, #1d4ed8); padding: 28px; border-radius: 10px; }
+    .angled { background: linear-gradient(120deg, #0f172a 0%, #2563eb 50%, #38bdf8 100%); color: white; padding: 28px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CSS Units, Colors, Typography and Gradients</h1>
+    <section class="units">
+      <h2>CSS Units and Colors</h2>
+      <p>This section uses rem, percentage, viewport height, HEX, RGB and HSL color values.</p>
+    </section>
+    <section class="typography">
+      <h2>Typography</h2>
+      <p>CSS typography properties include font family, font size, font weight, line height, letter spacing, word spacing and text alignment.</p>
+    </section>
+    <h2>Linear Gradient</h2>
+    <section class="linear">A linear gradient blends colors along a straight line.</section>
+    <h2>Radial Gradient</h2>
+    <section class="radial">A radial gradient spreads colors outward from a central point.</section>
+    <h2>Multiple Color Stops</h2>
+    <section class="angled">A gradient can use multiple colors and angle directions.</section>
+  </main>
+</body>
+</html>

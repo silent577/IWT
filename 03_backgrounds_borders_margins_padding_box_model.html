@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backgrounds, Borders and Box Model</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 25px; font-family: Arial, sans-serif; background-color: #f3f4f6; }
+    .card {
+      width: min(90%, 650px);
+      margin: 30px auto; /* outside spacing */
+      padding: 24px; /* inside spacing */
+      background-color: white;
+      background-image: linear-gradient(135deg, #fff, #eaf2ff);
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      box-shadow: 0 5px 16px rgba(0,0,0,.12);
+    }
+    .card h2 { margin-top: 0; padding-bottom: 10px; border-bottom: 1px solid #bbb; }
+    .outline { outline: 2px dashed #e11d48; outline-offset: 5px; }
+    .box { width: 220px; padding: 20px; border: 5px solid #333; margin: 20px 0; background: #dbeafe; }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>CSS Backgrounds, Borders and Box Model</h1>
+  <section class="card">
+    <h2>Background and Border</h2>
+    <p>This card demonstrates background color, a gradient background, border, rounded corners and shadow.</p>
+    <p class="outline">This paragraph has an outline with an offset.</p>
+  </section>
+  <h2>Box Model Examples</h2>
+  <div class="box content-box">Content-box: width is applied to the content, then padding and border are added.</div>
+  <div class="box border-box">Border-box: width includes content, padding and border.</div>
+</body>
+</html>

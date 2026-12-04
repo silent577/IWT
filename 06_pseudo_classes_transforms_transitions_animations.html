@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudo-Classes, Transforms, Transitions and Animations</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 25px; color: #222; }
+    button { padding: 12px 20px; border: 0; border-radius: 6px; background: #0f766e; color: white; cursor: pointer; transition: background-color .3s ease, transform .3s ease; }
+    button:hover { background: #115e59; transform: translateY(-3px); }
+    button:active { transform: scale(.97); }
+    input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+    li:first-child { font-weight: bold; }
+    li:nth-child(even) { background: #f1f5f9; }
+    .heading::before { content: "★ "; color: orange; }
+    .heading::after { content: " ★"; color: orange; }
+    .article::first-letter { font-size: 2rem; font-weight: bold; color: #1d4ed8; }
+    ::selection { background: #fde68a; color: #111827; }
+    .transform-box { width: 100px; height: 100px; margin: 30px; background: #2563eb; transform: rotate(8deg) scale(1.05); }
+    .transition-box { width: 100px; height: 100px; background: #0f766e; transition: width .5s ease, background .5s ease; }
+    .transition-box:hover { width: 220px; background: #f97316; }
+    .animated-box { width: 80px; height: 80px; background: #f97316; margin: 25px 0; animation: slide 2s ease-in-out infinite alternate; }
+    @keyframes slide {
+      from { transform: translateX(0); opacity: .5; }
+      to { transform: translateX(150px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="heading">CSS Interactive Effects</h1>
+  <h2>Pseudo-Classes</h2>
+  <button>Hover or click me</button>
+  <p><label>Focus example: <input type="text" placeholder="Click here"></label></p>
+  <ul><li>First item</li><li>Second item</li><li>Third item</li><li>Fourth item</li></ul>
+  <h2>Pseudo-Elements</h2>
+  <p class="article">This paragraph demonstrates the first-letter pseudo-element. Select some text to see the selection style.</p>
+  <h2>Transform</h2>
+  <div class="transform-box"></div>
+  <h2>Transition (hover over the box)</h2>
+  <div class="transition-box"></div>
+  <h2>Animation</h2>
+  <div class="animated-box"></div>
+</body>
+</html>

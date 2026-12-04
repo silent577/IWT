@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Syntax and Selectors</title>
+  <style>
+    /* CSS syntax, selectors, specificity and inheritance */
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #222; margin: 24px; }
+    h1 { color: navy; text-align: center; }
+    .highlight { color: crimson; font-weight: bold; }
+    #main-title { color: #173b75; }
+    h2, h3 { color: #176b45; }
+    .content p { line-height: 1.6; }
+    .content > h2 { border-bottom: 2px solid #333; padding-bottom: 6px; }
+    input[type="email"] { padding: 8px; border: 1px solid #777; }
+    a:hover { color: red; }
+    /* Specificity: ID selector overrides class and element selectors */
+    p { color: #444; }
+    .note { color: green; }
+    #unique-note { color: purple; }
+    .inherited-section { font-family: Georgia, serif; color: #555; }
+    .example { background: #f1f5f9; padding: 14px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1 id="main-title">CSS Syntax and Selectors</h1>
+  <section class="content">
+    <h2>Types of CSS</h2>
+    <p>CSS can be applied using inline, internal and external stylesheets.</p>
+    <p style="color: darkorange;">This paragraph demonstrates inline CSS.</p>
+    <div class="example">
+      <h3>Selectors</h3>
+      <p class="highlight">This uses a class selector.</p>
+      <p id="unique-note" class="note">This demonstrates selector specificity.</p>
+      <label>Email: <input type="email" placeholder="Enter email"></label>
+      <p><a href="#main-title">Hover over this link</a></p>
+    </div>
+    <div class="inherited-section">
+      <h2>Inheritance</h2>
+      <p>Text inside this section inherits its font family and color.</p>
+    </div>
+  </section>
+</body>
+</html>
