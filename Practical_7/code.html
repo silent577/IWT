@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body>
+
+<header>
+    <img src="chitkara_logo.jpeg" alt="Chitkara University logo" width="70" height="70" align="left">
+    <h1 align="center"><font color="#12345A">STUDENT REGISTRATION FORM</font></h1>
+    <p align="center"><font color="#B71C1C" size="4"><b>Chitkara University, Punjab</b></font></p>
+    <br clear="all">
+</header>
+
+<hr color="#12345A" size="3">
+
+<main>
+    <p align="center">Fields marked with <font color="red">*</font> are required.</p>
+
+    <form action="#" method="post">
+        <table border="1" width="100%" cellpadding="8" cellspacing="0" align="center">
+
+            <tr bgcolor="#D5E3F5"><th colspan="2" align="left">Personal Details</th></tr>
+
+            <tr>
+                <td width="30%"><label for="name">Full Name <font color="red">*</font></label></td>
+                <td>
+                    <input type="text" id="name" name="name" size="30" required
+                           minlength="3" maxlength="40" pattern="[A-Za-z ]+"
+                           title="Only letters and spaces (3 to 40 characters)" placeholder="Enter your full name">
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="roll">Roll Number <font color="red">*</font></label></td>
+                <td>
+                    <input type="text" id="roll" name="roll" required
+                           pattern="[0-9]{10}" maxlength="10"
+                           title="Enter exactly 10 digits" placeholder="10-digit number">
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="email">Email <font color="red">*</font></label></td>
+                <td><input type="email" id="email" name="email" size="30" required placeholder="name@example.com"></td>
+            </tr>
+
+            <tr>
+                <td><label for="phone">Mobile Number <font color="red">*</font></label></td>
+                <td>
+                    <input type="tel" id="phone" name="phone" required
+                           pattern="[6-9][0-9]{9}" maxlength="10"
+                           title="10-digit number starting with 6, 7, 8 or 9" placeholder="10-digit mobile number">
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="dob">Date of Birth <font color="red">*</font></label></td>
+                <td><input type="date" id="dob" name="dob" required min="2000-01-01" max="2010-12-31"></td>
+            </tr>
+
+            <tr>
+                <td><label for="age">Age <font color="red">*</font></label></td>
+                <td><input type="number" id="age" name="age" required min="17" max="30" placeholder="17 to 30"></td>
+            </tr>
+
+            <tr>
+                <td>Gender <font color="red">*</font></td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="Male" required> <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="Female"> <label for="female">Female</label>
+                    <input type="radio" id="other" name="gender" value="Other"> <label for="other">Other</label>
+                </td>
+            </tr>
+
+            <tr bgcolor="#D5E3F5"><th colspan="2" align="left">Academic Details</th></tr>
+
+            <tr>
+                <td><label for="course">Course <font color="red">*</font></label></td>
+                <td>
+                    <select id="course" name="course" required>
+                        <option value="">Select course</option>
+                        <option>B.E. Computer Science and Engineering</option>
+                        <option>B.E. Information Technology</option>
+                        <option>B.E. Electronics and Communication</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="semester">Semester <font color="red">*</font></label></td>
+                <td><input type="number" id="semester" name="semester" required min="1" max="8" placeholder="1 to 8"></td>
+            </tr>
+
+            <tr>
+                <td><label for="marks">12th Marks (%) <font color="red">*</font></label></td>
+                <td><input type="number" id="marks" name="marks" required min="50" max="100" step="0.1" placeholder="50 to 100"></td>
+            </tr>
+
+            <tr bgcolor="#D5E3F5"><th colspan="2" align="left">Account and Contact</th></tr>
+
+            <tr>
+                <td><label for="password">Password <font color="red">*</font></label></td>
+                <td>
+                    <input type="password" id="password" name="password" required
+                           minlength="8" maxlength="15"
+                           pattern="(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,15}"
+                           title="8 to 15 characters with at least one uppercase letter, one lowercase letter and one number">
+                    <br><small>8-15 characters with uppercase, lowercase and a number</small>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="profile">Profile Link</label></td>
+                <td><input type="url" id="profile" name="profile" size="30" placeholder="https://example.com (optional)"></td>
+            </tr>
+
+            <tr>
+                <td valign="top"><label for="address">Address <font color="red">*</font></label></td>
+                <td>
+                    <textarea id="address" name="address" rows="3" cols="40" required
+                              minlength="10" maxlength="150" placeholder="10 to 150 characters"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">I confirm that the above information is correct. <font color="red">*</font></label>
+                    <br><br>
+                    <button type="submit">Register</button>
+                    <button type="reset">Clear Form</button>
+                </td>
+            </tr>
+
+        </table>
+    </form>
+</main>
+</body>
+</html>
