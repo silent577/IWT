@@ -1,0 +1,108 @@
+EXPERIMENT 16 — SOURCE CODE
+
+File: index.html
+    1   <!DOCTYPE html>
+    2   <html lang="en">
+    3   <head>
+    4   <meta charset="UTF-8">
+    5   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    6   <title>Pseudo-classes and Pseudo-elements</title>
+    7   <link rel="stylesheet" href="style.css">
+    8   </head>
+    9   <body>
+   10   <div class="wrap">
+   11     <h1 class="fancy">Pseudo-classes and Pseudo-elements</h1>
+   12
+   13     <h2>Pseudo-classes (hover, focus, nth-child, first/last-child)</h2>
+   14     <ul class="menu">
+   15       <li><a href="#">Home</a></li>
+   16       <li><a href="#">About</a></li>
+   17       <li><a href="#">Courses</a></li>
+   18       <li><a href="#">Contact</a></li>
+   19     </ul>
+   20
+   21     <table>
+   22       <tr><th>Subject</th><th>Marks</th></tr>
+   23       <tr><td>HTML5</td><td>92</td></tr>
+   24       <tr><td>CSS3</td><td>88</td></tr>
+   25       <tr><td>Bootstrap</td><td>95</td></tr>
+   26       <tr><td>Git</td><td>90</td></tr>
+   27     </table>
+   28
+   29     <form>
+   30       <input type="text" placeholder="Click here to see :focus">
+   31       <input type="email" value="wrong-email" required>
+   32       <label><input type="checkbox" checked> I agree</label>
+   33     </form>
+   34
+   35     <h2>Pseudo-elements (::before, ::after, ::first-letter, ::selection)</h2>
+   36     <p class="intro">
+   37       Pseudo-elements let us style a part of an element or add content without
+   38       touching the HTML. Try selecting this text with your mouse.
+   39     </p>
+   40
+   41     <p class="price-tag">Laptop Bag</p>
+   42     <p class="quote">Practice makes a developer perfect</p>
+   43     <a class="ext" href="https://developer.mozilla.org">MDN Web Docs</a>
+   44   </div>
+   45   </body>
+   46   </html>
+
+
+File: style.css
+    1   body { font-family: Verdana, sans-serif; background: #ede7f6; margin: 0; padding: 30px; }
+    2   .wrap { max-width: 760px; margin: auto; background: white; padding: 28px; border-radius:
+            10px; }
+    3   h2 { color: #4527a0; font-size: 17px; margin-top: 26px; }
+    4
+    5   /* ---------------- PSEUDO-ELEMENTS ---------------- */
+    6   /* ::before and ::after insert decorative content */
+    7   .fancy::before { content: "<"; color: #7e57c2; }
+    8   .fancy::after { content: " />"; color: #7e57c2; }
+    9
+   10   .intro::first-letter { font-size: 48px; float: left; line-height: 1; padding-right: 8px;
+   11                          color: #d81b60; font-weight: bold; }
+   12   .intro::first-line   { font-weight: bold; }
+   13   ::selection { background: #ffeb3b; color: #311b92; }
+   14
+   15   .price-tag::before { content: "Rs. "; color: #2e7d32; font-weight: bold; }
+   16   .price-tag::after { content: " NEW"; background: #e53935; color: white; font-size: 11px;
+   17                        padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+   18   .quote::before { content: "\201C"; font-size: 32px; color: #ab47bc; vertical-align: -8px; }
+
+
+
+                                                                                                        Page 47
+
+
+
+  19   .quote::after   { content: "\201D"; font-size: 32px; color: #ab47bc; vertical-align: -8px; }
+  20   .ext::after     { content: " \2197"; }
+  21
+  22   /* ---------------- PSEUDO-CLASSES ---------------- */
+  23   .menu { list-style: none; display: flex; padding: 0; gap: 8px; }
+  24   .menu a { display: block; padding: 10px 22px; background: #5e35b1; color: white;
+  25             text-decoration: none; border-radius: 6px; transition: background 0.3s; }
+  26   .menu a:hover { background: #d81b60; }               /* :hover */
+  27   .menu a:active { background: #ad1457; }              /* :active */
+  28   .menu li:first-child a { border-radius: 20px 6px 6px 20px; }
+  29   .menu li:last-child a { border-radius: 6px 20px 20px 6px; }
+  30
+  31   table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+  32   th, td { padding: 8px 12px; text-align: left; }
+  33   th { background: #311b92; color: white; }
+  34   tr:nth-child(even) td { background: #ede7f6; }        /* :nth-child */
+  35   tr:hover td { background: #d1c4e9; }
+  36
+  37   input { padding: 8px; margin-right: 8px; border: 2px solid #bdbdbd; border-radius: 4px; }
+  38   input:focus   { outline: none; border-color: #5e35b1; box-shadow: 0 0 6px #b39ddb; }
+  39   input:invalid { border-color: #e53935; background: #ffebee; }   /* :invalid */
+  40   input:valid:not([type="checkbox"]) { border-color: #43a047; }
+  41   input:checked + span { font-weight: bold; }
+
+
+
+
+                                                                                                        Page 48
+
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
