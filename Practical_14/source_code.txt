@@ -1,0 +1,144 @@
+EXPERIMENT 14 — SOURCE CODE
+
+File: index.html
+    1   <!DOCTYPE html>
+    2   <html lang="en">
+    3   <head>
+    4   <meta charset="UTF-8">
+    5   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    6   <title>Campus Cafe Menu - Flexbox</title>
+    7   <link rel="stylesheet" href="style.css">
+    8   </head>
+    9   <body>
+   10   <header class="topbar">
+   11     <div class="brand">Campus Cafe</div>
+   12     <nav>
+   13       <a href="#">Home</a> <a href="#">Menu</a> <a href="#">Offers</a> <a href="#">Contact</a>
+   14     </nav>
+   15   </header>
+   16
+   17   <h1 class="heading">Today's Menu</h1>
+   18
+   19   <main class="menu">
+   20     <div class="item">
+   21       <div class="pic p1"></div>
+   22       <h3>Veg Burger</h3>
+   23       <p>Crispy patty with fresh veggies</p>
+   24       <span>Rs. 80</span>
+   25     </div>
+   26     <div class="item">
+   27       <div class="pic p2"></div>
+   28       <h3>Cheese Pizza</h3>
+   29       <p>Thin crust with mozzarella</p>
+   30       <span>Rs. 150</span>
+   31     </div>
+   32     <div class="item">
+   33       <div class="pic p3"></div>
+   34       <h3>Pasta</h3>
+   35       <p>Creamy white sauce pasta</p>
+   36       <span>Rs. 120</span>
+   37     </div>
+   38     <div class="item">
+   39       <div class="pic p4"></div>
+   40       <h3>Cold Coffee</h3>
+   41       <p>Chilled with ice cream</p>
+   42       <span>Rs. 70</span>
+   43     </div>
+   44     <div class="item">
+   45       <div class="pic p5"></div>
+   46       <h3>French Fries</h3>
+   47       <p>Salted and crispy</p>
+   48       <span>Rs. 60</span>
+   49     </div>
+   50     <div class="item">
+   51       <div class="pic p6"></div>
+   52       <h3>Brownie</h3>
+   53       <p>Warm chocolate brownie</p>
+   54       <span>Rs. 90</span>
+   55     </div>
+   56   </main>
+   57
+   58   <footer class="bottom">
+   59     <span>Open: 8 AM - 9 PM</span>
+   60     <span>Block A, Chitkara University</span>
+   61     <span>Call: 01234 567890</span>
+   62   </footer>
+   63   </body>
+   64   </html>
+
+
+File: style.css
+    1   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+
+                                                                                                        Page 41
+
+
+
+   2   body { font-family: Arial, sans-serif; background: #fff8e1; color: #3e2723; }
+   3
+   4   /* Flex container 1: navigation bar (row, space-between, align-items) */
+   5   .topbar {
+   6     display: flex;
+   7     flex-direction: row;
+   8     justify-content: space-between;
+   9     align-items: center;
+  10     padding: 16px 32px;
+  11     background: #4e342e;
+  12     color: white;
+  13   }
+  14   .brand { font-size: 24px; font-weight: bold; }
+  15   .topbar a { color: #ffe0b2; text-decoration: none; margin-left: 18px; }
+  16
+  17   .heading { text-align: center; margin: 28px 0 18px; }
+  18
+  19   /* Flex container 2: menu cards (wrap, gap, justify-content) */
+  20   .menu {
+  21     display: flex;
+  22     flex-wrap: wrap;
+  23     justify-content: center;
+  24     gap: 20px;
+  25     padding: 10px 30px 30px;
+  26   }
+  27
+  28   /* Flex item: flex-grow, flex-shrink, flex-basis */
+  29   .item {
+  30     flex: 1 1 240px;
+  31     max-width: 300px;
+  32     display: flex;                 /* nested flexbox: column layout */
+  33     flex-direction: column;
+  34     align-items: center;
+  35     text-align: center;
+  36     background: white;
+  37     padding: 16px;
+  38     border-radius: 12px;
+  39     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  40   }
+  41   .pic { width: 100%; height: 120px; border-radius: 8px; margin-bottom: 12px; }
+  42   .p1 { background: linear-gradient(135deg, #ffb74d, #e65100); }
+  43   .p2 { background: linear-gradient(135deg, #ef5350, #b71c1c); }
+  44   .p3 { background: linear-gradient(135deg, #fff176, #f9a825); }
+  45   .p4 { background: linear-gradient(135deg, #a1887f, #4e342e); }
+  46   .p5 { background: linear-gradient(135deg, #ffd54f, #ff8f00); }
+  47   .p6 { background: linear-gradient(135deg, #8d6e63, #3e2723); }
+  48   .item p { font-size: 14px; color: #6d4c41; margin: 6px 0 12px; flex-grow: 1; }
+  49   .item span { background: #4e342e; color: white; padding: 6px 16px; border-radius: 20px; }
+  50
+  51   /* Flex container 3: footer */
+  52   .bottom {
+  53     display: flex;
+  54     justify-content: space-around;
+  55     flex-wrap: wrap;
+  56     padding: 18px;
+  57     background: #4e342e;
+  58     color: #ffe0b2;
+  59     font-size: 14px;
+  60   }
+
+
+
+
+                                                                                                        Page 42
+
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
