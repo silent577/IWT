@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile - CSS Selectors</title>
+
+</head>
+
+<style>
+/* 1. Universal selector */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+    3
+/* 2. Element (type) selector + inheritance: children inherit font and colour */
+body {
+font-family: Verdana, sans-serif;
+color: #263238;
+background: #e3f2fd;
+padding: 30px;
+}
+   11
+/* 3. ID selector */
+#profile { max-width: 760px; margin: auto; }
+   14
+/* 4. Class selector */
+.card {
+background: white;
+padding: 28px 34px;
+border-radius: 12px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.role { color: #607d8b; margin-bottom: 18px; }
+   23
+/* 5. Grouping selector */
+h1, h2 { font-family: Georgia, serif; }
+h2 { margin: 20px 0 8px; color: #0d47a1; }
+
+
+
+                                                                                                         Page 35
+<PARSED TEXT FOR PAGE: 36 / 80>
+Introduction to Web Technologies (26CSE0106)                            Practical File – B.E. (CSE), Batch 2026
+
+
+  27
+/* 6. Descendant, child and adjacent sibling selectors */
+.card ul { margin-left: 22px; line-height: 1.8; }
+.card > p { line-height: 1.6; }
+h2 + p { font-weight: bold; }
+  32
+/* 7. Attribute selectors */
+a[target="_blank"] { color: #d84315; font-weight: bold; }
+a[href^="mailto"] { color: #2e7d32; }
+input[type="text"], input[type="email"] { padding: 8px; width: 40%; margin-right: 6px; }
+input[type="submit"] { padding: 8px 18px; background: #1565c0; color: white; border: 0; }
+  38
+/* 8. Combined selectors and SPECIFICITY
+element (0,0,1) < class (0,1,0) < id (1,0,0) */
+li                  { color: gray; }                  /* specificity 0,0,1 */
+.highlight          { color: green; }                 /* specificity 0,1,0 */
+li.highlight        { color: blue; }                  /* specificity 0,1,1 */
+#special            { color: purple; }                /* specificity 1,0,0 */
+li.highlight#special2 { color: red; font-weight: bold; } /* specificity 1,1,1 */
+p.highlight span    { background: yellow; padding: 0 4px; }
+
+
+
+
+                                                                                                       Page 36
+<PARSED TEXT FOR PAGE: 37 / 80>
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
+</style>
+
+</head>
+<body>
+
+<div id="profile" class="card">
+<h1>Toshan Sharma</h1>
+<p class="role">B.E. Computer Science and Engineering - 1st Semester</p>
+   13
+<h2>About</h2>
+<p>I am a first-year student at Chitkara University learning web technologies.</p>
+<p class="highlight">Interested in <span>web design</span> and problem solving.</p>
+   17
+<h2>Skills</h2>
+<ul>
+<li>HTML5</li>
+<li class="highlight">CSS3</li>
+<li id="special">Bootstrap</li>
+<li class="highlight" id="special2">Git and GitHub</li>
+</ul>
+   25
+<h2>Links</h2>
+<p>
+<a href="https://www.chitkara.edu.in" target="_blank">University Website</a> |
+<a href="mailto:student@example.com">Email Me</a> |
+<a href="#profile">Back to top</a>
+</p>
+   32
+<h2>Contact Form</h2>
+<input type="text" placeholder="Your name">
+<input type="email" placeholder="Your email">
+<input type="submit" value="Send">
+</div>
+
+</body>
+</html>
