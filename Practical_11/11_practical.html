@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+(inline + internal CSS)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Types, Selectors and Typography</title>
+   7
+<!-- 1. EXTERNAL CSS -->
+
+  10
+<!-- 2. INTERNAL CSS -->
+<style>
+body { background-color: #f4f7fb; }
+h2    { color: rgb(30, 64, 175); border-bottom: 2px solid hsl(220, 80%, 60%); }
+.note { background: #fff7d6; padding: 12px 16px; border-left: 6px solid orange; }
+</style>
+</head>
+
+<style>
+(external CSS)
+/* style.css - external stylesheet */
+* { box-sizing: border-box; }
+   3
+body {
+font-family: "Segoe UI", Arial, sans-serif;
+font-size: 16px;               /* px   : absolute unit */
+max-width: 820px;
+margin: 0 auto;
+
+
+
+                                                                                                          Page 32
+<PARSED TEXT FOR PAGE: 33 / 80>
+Introduction to Web Technologies (26CSE0106)                            Practical File – B.E. (CSE), Batch 2026
+
+
+padding: 24px;
+}
+  11
+.lead {
+font-family: Georgia, "Times New Roman", serif;
+font-size: 1.2rem;             /* rem : relative to root size */
+line-height: 1.7;
+word-spacing: 3px;
+width: 90%;                    /* %    : relative to parent */
+}
+  19
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.sw { color: white; padding: 14px 18px; border-radius: 6px; font-weight: bold; }
+#sw1 { background-color: tomato; }
+#sw2 { background-color: #2e8b57; }
+#sw3 { background-color: rgb(70, 130, 180); }
+#sw4 { background-color: hsl(280, 60%, 50%); }
+  26
+.upper { text-transform: uppercase; letter-spacing: 4px; font-weight: 700; }
+.cap   { text-transform: capitalize; font-family: Georgia, serif; font-size: 1.5em; }
+.under { text-decoration: underline wavy red; text-underline-offset: 5px; }
+.units { font-size: 2vw; color: #444; }
+  31
+footer { margin-top: 30px; text-align: center; color: gray; font-size: 0.85rem; }
+
+
+
+
+                                                                                                       Page 33
+<PARSED TEXT FOR PAGE: 34 / 80>
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
+</style>
+
+</head>
+<body>
+
+  19
+<!-- 3. INLINE CSS -->
+<h1 style="color: crimson; text-align: center; letter-spacing: 3px;">
+Types of CSS
+</h1>
+<p style="text-align: center; font-style: italic;">
+Inline, Internal and External styling in one page
+</p>
+  27
+<h2>Internal CSS</h2>
+<p class="note">
+This box is styled by the &lt;style&gt; block in the head using the class
+selector <b>.note</b>.
+</p>
+  33
+<h2>External CSS</h2>
+<p class="lead">
+This paragraph gets its look from <code>style.css</code> using the
+<b>.lead</b> class selector. It shows font-family, font-size, line-height
+and word-spacing.
+</p>
+  40
+<h2>Colors and Units</h2>
+<div class="swatches">
+<span class="sw" id="sw1">Name: tomato</span>
+<span class="sw" id="sw2">HEX: #2e8b57</span>
+<span class="sw" id="sw3">RGB: rgb(70,130,180)</span>
+<span class="sw" id="sw4">HSL: hsl(280,60%,50%)</span>
+</div>
+  48
+<h2>Typography</h2>
+<p class="upper">uppercase text with letter spacing</p>
+<p class="cap">capitalised text in a serif font</p>
+<p class="under">underlined text with a wavy line</p>
+<p class="units">Font sizes: 16px, 1.5em, 1.2rem and 2vw are all used here.</p>
+  54
+<footer><p>Experiment 11 - Introduction to Web Technologies</p></footer>
+
+</body>
+</html>
