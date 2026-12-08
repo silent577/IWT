@@ -1,0 +1,114 @@
+EXPERIMENT 17 — SOURCE CODE
+
+File: index.html
+    1   <!DOCTYPE html>
+    2   <html lang="en">
+    3   <head>
+    4   <meta charset="UTF-8">
+    5   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    6   <title>CSS Transforms, Transitions and Animations</title>
+    7   <link rel="stylesheet" href="style.css">
+    8   </head>
+    9   <body>
+   10   <h1>CSS Transforms, Transitions and Animations</h1>
+   11
+   12   <h2>1. Transforms (rotate, scale, translate, skew)</h2>
+   13   <div class="row">
+   14     <div class="shape t-rotate">rotate(20deg)</div>
+   15     <div class="shape t-scale">scale(1.25)</div>
+   16     <div class="shape t-translate">translate(0,-15px)</div>
+   17     <div class="shape t-skew">skew(-15deg)</div>
+   18   </div>
+   19
+   20   <h2>2. Transitions (hover over the items)</h2>
+   21   <div class="row">
+   22     <button class="btn">Hover Me</button>
+   23     <div class="card3d"><div class="cimg"></div><p>Zoom Card</p></div>
+   24     <div class="flip"><div class="flip-in">
+   25       <div class="front">Front</div><div class="back">Back</div>
+   26     </div></div>
+   27   </div>
+   28
+   29   <h2>3. Keyframe Animations</h2>
+   30   <div class="row">
+   31     <div class="loader"></div>
+   32     <div class="ball"></div>
+   33     <div class="pulse">Pulse</div>
+   34     <div class="slide-text">Slide In!</div>
+   35   </div>
+   36   </body>
+   37   </html>
+
+
+File: style.css
+    1   body { font-family: Arial, sans-serif; background: #e8eaf6; padding: 26px 40px; color:
+            #1a237e; }
+    2   h2 { font-size: 17px; margin: 24px 0 14px; }
+    3   .row { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; padding: 22px;
+    4          background: white; border-radius: 10px; }
+    5   .shape { width: 120px; height: 80px; background: #3949ab; color: white; display: flex;
+    6            align-items: center; justify-content: center; font-size: 13px; border-radius: 6px; }
+    7
+    8   /* ---------- 1. TRANSFORMS ---------- */
+    9   .t-rotate    { transform: rotate(20deg); background: #e53935; }
+   10   .t-scale     { transform: scale(1.25);    background: #43a047; }
+   11   .t-translate { transform: translateY(-15px); background: #fb8c00; }
+   12   .t-skew      { transform: skew(-15deg); background: #8e24aa; }
+   13
+   14   /* ---------- 2. TRANSITIONS ---------- */
+   15   .btn { padding: 14px 30px; border: 0; border-radius: 30px; background: #3949ab; color: white;
+   16          font-size: 15px; cursor: pointer;
+   17          transition: background-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s; }
+   18   .btn:hover { background: #d81b60; transform: translateY(-4px) scale(1.08);
+   19                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+   20
+   21   .card3d { width: 150px; overflow: hidden; border-radius: 10px; text-align: center;
+   22             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); }
+   23   .cimg { height: 90px; background: linear-gradient(135deg, #26c6da, #3949ab);
+   24           transition: transform 0.5s; }
+   25   .card3d:hover .cimg { transform: scale(1.3) rotate(4deg); }
+   26
+   27   .flip { width: 120px; height: 80px; perspective: 600px; }
+
+
+
+                                                                                                        Page 50
+
+
+
+  28   .flip-in { position: relative; width: 100%; height: 100%; transition: transform 0.8s;
+  29              transform-style: preserve-3d; }
+  30   .flip:hover .flip-in { transform: rotateY(180deg); }
+  31   .front, .back { position: absolute; inset: 0; display: flex; align-items: center;
+  32                   justify-content: center; color: white; border-radius: 8px;
+  33                   backface-visibility: hidden; }
+  34   .front { background: #00897b; }
+  35   .back { background: #f4511e; transform: rotateY(180deg); }
+  36
+  37   /* ---------- 3. KEYFRAME ANIMATIONS ---------- */
+  38   @keyframes spin   { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  39   @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform:
+           translateY(-40px); } }
+  40   @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.6); }
+  41                       70% { transform: scale(1.1); box-shadow: 0 0 0 18px rgba(229, 57, 53, 0);
+           }
+  42                       100% { transform: scale(1); } }
+  43   @keyframes slidein { from { transform: translateX(-80px); opacity: 0; }
+  44                        to    { transform: translateX(0); opacity: 1; } }
+  45
+  46   .loader { width: 50px; height: 50px; border: 6px solid #c5cae9; border-top-color: #3949ab;
+  47             border-radius: 50%; animation: spin 1s linear infinite; }
+  48   .ball   { width: 40px; height: 40px; background: #fb8c00; border-radius: 50%;
+  49             animation: bounce 1s ease-in-out infinite; }
+  50   .pulse { width: 80px; height: 80px; background: #e53935; color: white; border-radius: 50%;
+  51             display: flex; align-items: center; justify-content: center;
+  52             animation: pulse 1.8s infinite; }
+  53   .slide-text { font-size: 24px; font-weight: bold; animation: slidein 1.5s ease-out infinite
+           alternate; }
+
+
+
+
+                                                                                                       Page 51
+
+Introduction to Web Technologies (26CSE0106)                                  Practical File – B.E. (CSE), Batch 2026
