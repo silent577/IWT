@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<!-- Viewport meta tag: makes the page scale correctly on mobile devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Campus News - Responsive Layout</title>
+
+</head>
+
+<style>
+/* Mobile-first base styles (phones) - uses relative units */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 100%; }
+
+
+
+                                                                                                        Page 44
+<PARSED TEXT FOR PAGE: 45 / 80>
+Introduction to Web Technologies (26CSE0106)                            Practical File – B.E. (CSE), Batch 2026
+
+
+body { font-family: Georgia, serif; background: #f5f5f5; color: #212121; line-height: 1.5; }
+   5
+.masthead { text-align: center; padding: 5vh 4vw 3vh; background: #b71c1c; color: white; }
+.masthead h1 { font-size: 1.8rem; }               /* rem */
+.masthead p { font-size: 0.9em; opacity: 0.85; } /* em     */
+   9
+.nav { display: flex; flex-direction: column; background: #212121; }
+.nav a { color: white; text-decoration: none; padding: 0.8rem 1rem;
+border-bottom: 1px solid #424242; font-family: Arial, sans-serif; }
+  13
+.layout { padding: 4vw; }                          /* vw   */
+.story   { background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 6px; }
+.story h2 { font-size: 1.2rem; margin: 0.6rem 0 0.4rem; }
+.img { height: 25vh; border-radius: 4px; }          /* vh   */
+.i1 { background: linear-gradient(120deg, #ef5350, #7b1fa2); }
+.i2 { background: linear-gradient(120deg, #26c6da, #1565c0); }
+.i3 { background: linear-gradient(120deg, #66bb6a, #00695c); }
+.i4 { background: linear-gradient(120deg, #ffa726, #d84315); }
+  22
+.sidebar { background: #fff3e0; padding: 1rem; border-radius: 6px; }
+.sidebar ol { margin-left: 1.2rem; line-height: 1.9; }
+.foot { text-align: center; padding: 1rem; background: #212121; color: #bdbdbd; }
+  26
+/* BREAKPOINT 1 - Tablets (600px and above) */
+@media (min-width: 600px) {
+.nav { flex-direction: row; justify-content: center; }
+.nav a { border-bottom: 0; padding: 0.8rem 1.4rem; }
+.stories { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.story { margin-bottom: 0; }
+.lead-story { grid-column: 1 / -1; }
+.img { height: 18vh; }
+.sidebar { margin-top: 1rem; }
+}
+  37
+/* BREAKPOINT 2 - Desktops (992px and above) */
+@media (min-width: 992px) {
+.masthead h1 { font-size: 2.6rem; }
+.layout { display: flex; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+.stories { flex: 3; }
+.sidebar { flex: 1; margin-top: 0; align-self: flex-start; }
+}
+  45
+/* Print / orientation example */
+@media (max-width: 400px) and (orientation: portrait) {
+.masthead h1 { font-size: 1.5rem; }
+}
+
+
+
+
+                                                                                                       Page 45
+<PARSED TEXT FOR PAGE: 46 / 80>
+Introduction to Web Technologies (26CSE0106)                                 Practical File – B.E. (CSE), Batch 2026
+</style>
+
+</head>
+<body>
+
+<header class="masthead">
+<h1>Daily Campus News</h1>
+<p>Tuesday, 8 December 2026</p>
+</header>
+   15
+<nav class="nav">
+<a href="#">Top Stories</a>
+<a href="#">Campus</a>
+<a href="#">Sports</a>
+<a href="#">Technology</a>
+<a href="#">Events</a>
+</nav>
+   23
+<div class="layout">
+<main class="stories">
+<article class="story lead-story">
+<div class="img i1"></div>
+<h2>University Hackathon Draws 500 Students</h2>
+<p>Teams from across the campus spent 24 hours building web applications
+for local community problems.</p>
+</article>
+<article class="story">
+<div class="img i2"></div>
+<h2>New Computer Lab Opens</h2>
+<p>The lab has 120 systems with the latest development tools.</p>
+</article>
+<article class="story">
+<div class="img i3"></div>
+<h2>Annual Sports Meet Begins</h2>
+<p>Athletes from all departments compete in 12 events this week.</p>
+</article>
+<article class="story">
+<div class="img i4"></div>
+<h2>Workshop on Web Security</h2>
+<p>Industry experts will teach safe coding practices to first-year students.</p>
+</article>
+</main>
+   48
+<aside class="sidebar">
+<h3>Trending</h3>
+<ol>
+<li>Placement drive results announced</li>
+<li>Library timings extended</li>
+<li>Coding club recruitment</li>
+<li>Cultural fest schedule</li>
+</ol>
+</aside>
+</div>
+   59
+<footer class="foot">(c) 2026 Daily Campus News</footer>
+
+</body>
+</html>
