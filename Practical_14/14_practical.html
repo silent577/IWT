@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Cafe Menu - Flexbox</title>
+
+</head>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+
+                                                                                                        Page 41
+<PARSED TEXT FOR PAGE: 42 / 80>
+Introduction to Web Technologies (26CSE0106)                             Practical File – B.E. (CSE), Batch 2026
+
+
+body { font-family: Arial, sans-serif; background: #fff8e1; color: #3e2723; }
+   3
+/* Flex container 1: navigation bar (row, space-between, align-items) */
+.topbar {
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 16px 32px;
+background: #4e342e;
+color: white;
+}
+.brand { font-size: 24px; font-weight: bold; }
+.topbar a { color: #ffe0b2; text-decoration: none; margin-left: 18px; }
+  16
+.heading { text-align: center; margin: 28px 0 18px; }
+  18
+/* Flex container 2: menu cards (wrap, gap, justify-content) */
+.menu {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 20px;
+padding: 10px 30px 30px;
+}
+  27
+/* Flex item: flex-grow, flex-shrink, flex-basis */
+.item {
+flex: 1 1 240px;
+max-width: 300px;
+display: flex;                 /* nested flexbox: column layout */
+flex-direction: column;
+align-items: center;
+text-align: center;
+background: white;
+padding: 16px;
+border-radius: 12px;
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+.pic { width: 100%; height: 120px; border-radius: 8px; margin-bottom: 12px; }
+.p1 { background: linear-gradient(135deg, #ffb74d, #e65100); }
+.p2 { background: linear-gradient(135deg, #ef5350, #b71c1c); }
+.p3 { background: linear-gradient(135deg, #fff176, #f9a825); }
+.p4 { background: linear-gradient(135deg, #a1887f, #4e342e); }
+.p5 { background: linear-gradient(135deg, #ffd54f, #ff8f00); }
+.p6 { background: linear-gradient(135deg, #8d6e63, #3e2723); }
+.item p { font-size: 14px; color: #6d4c41; margin: 6px 0 12px; flex-grow: 1; }
+.item span { background: #4e342e; color: white; padding: 6px 16px; border-radius: 20px; }
+  50
+/* Flex container 3: footer */
+.bottom {
+display: flex;
+justify-content: space-around;
+flex-wrap: wrap;
+padding: 18px;
+background: #4e342e;
+color: #ffe0b2;
+font-size: 14px;
+}
+
+
+
+
+                                                                                                        Page 42
+<PARSED TEXT FOR PAGE: 43 / 80>
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+<div class="brand">Campus Cafe</div>
+<nav>
+<a href="#">Home</a> <a href="#">Menu</a> <a href="#">Offers</a> <a href="#">Contact</a>
+</nav>
+</header>
+   16
+<h1 class="heading">Today's Menu</h1>
+   18
+<main class="menu">
+<div class="item">
+<div class="pic p1"></div>
+<h3>Veg Burger</h3>
+<p>Crispy patty with fresh veggies</p>
+<span>Rs. 80</span>
+</div>
+<div class="item">
+<div class="pic p2"></div>
+<h3>Cheese Pizza</h3>
+<p>Thin crust with mozzarella</p>
+<span>Rs. 150</span>
+</div>
+<div class="item">
+<div class="pic p3"></div>
+<h3>Pasta</h3>
+<p>Creamy white sauce pasta</p>
+<span>Rs. 120</span>
+</div>
+<div class="item">
+<div class="pic p4"></div>
+<h3>Cold Coffee</h3>
+<p>Chilled with ice cream</p>
+<span>Rs. 70</span>
+</div>
+<div class="item">
+<div class="pic p5"></div>
+<h3>French Fries</h3>
+<p>Salted and crispy</p>
+<span>Rs. 60</span>
+</div>
+<div class="item">
+<div class="pic p6"></div>
+<h3>Brownie</h3>
+<p>Warm chocolate brownie</p>
+<span>Rs. 90</span>
+</div>
+</main>
+   57
+<footer class="bottom">
+<span>Open: 8 AM - 9 PM</span>
+<span>Block A, Chitkara University</span>
+<span>Call: 01234 567890</span>
+</footer>
+
+</body>
+</html>
