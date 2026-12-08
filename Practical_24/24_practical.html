@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+content="CodeCraft - the web development club of Chitkara University.">
+<title>CodeCraft - Web Development Club</title>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+</head>
+
+<style>
+:root {
+--dark: #0f172a;
+--accent: #6366f1;
+--gold: #fbbf24;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; }
+    8
+.navbar { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(6px); }
+.brand { font-family: "Courier New", monospace; font-weight: bold;
+color: var(--gold) !important; }
+   12
+/* Hero with gradient background and entrance animation */
+.hero {
+min-height: 100vh;
+background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #6366f1 100%);
+}
+.hero h1, .hero p, .hero a { animation: rise 0.9s ease-out both; }
+
+
+
+                                                                                                         Page 75
+<PARSED TEXT FOR PAGE: 76 / 80>
+Introduction to Web Technologies (26CSE0106)                              Practical File – B.E. (CSE), Batch 2026
+
+
+.hero p { animation-delay: 0.2s; }
+.hero a { animation-delay: 0.4s; }
+.glow { color: var(--gold); text-shadow: 0 0 18px rgba(251, 191, 36, 0.6); }
+@keyframes rise {
+from { opacity: 0; transform: translateY(30px); }
+to   { opacity: 1; transform: none; }
+}
+  26
+.section-title { font-weight: 700; position: relative; padding-bottom: 10px; }
+.section-title::after {
+content: ""; position: absolute; left: 0; bottom: 0;
+width: 60px; height: 4px; background: var(--accent); border-radius: 2px;
+}
+.text-center.section-title::after { left: 50%; transform: translateX(-50%); }
+  33
+.code-box {
+background: var(--dark); color: #e2e8f0; padding: 24px; border-radius: 12px;
+font-family: "Courier New", monospace;
+box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+}
+.c1 { color: #f472b6; } .c2 { color: #38bdf8; } .c3 { color: #a3e635; }
+  40
+/* Feature cards with hover transition */
+.feature { border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+transition: transform 0.3s, box-shadow 0.3s; }
+.feature:hover { transform: translateY(-8px); box-shadow: 0 12px 26px rgba(99, 102, 241,
+           0.3); }
+.icon { width: 52px; height: 52px; border-radius: 12px; color: white;
+font-weight: bold; display: flex; align-items: center;
+justify-content: center; margin-bottom: 12px; }
+.i-html { background: #e34f26; } .i-css { background: #264de4; } .i-bs { background: #7952b3;
+           }
+  49
+.join { background: linear-gradient(135deg, #312e81, #0f172a); }
+footer { background: var(--dark); }
+  52
+@media (max-width: 576px) {
+.hero h1 { font-size: 2.3rem; }
+.code-box { font-size: 13px; }
+}
+
+
+
+
+                                                                                                         Page 76
+<PARSED TEXT FOR PAGE: 77 / 80>
+Introduction to Web Technologies (26CSE0106)                                  Practical File – B.E. (CSE), Batch 2026
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  14
+<nav class="navbar navbar-expand-md navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand brand" href="#home">&lt;CodeCraft/&gt;</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+data-bs-target="#nav" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#learn">What We Do</a></li>
+<li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+<li class="nav-item"><a class="nav-link" href="#join">Join Us</a></li>
+</ul>
+</div>
+</div>
+</nav>
+  32
+<header id="home" class="hero d-flex align-items-center text-center text-white">
+<div class="container">
+<h1 class="display-3 fw-bold">Build the Web. <span class="glow">Together.</span></h1>
+<p class="lead my-4">The Web Development Club of Chitkara University</p>
+<a href="#join" class="btn btn-warning btn-lg me-2">Join the Club</a>
+<a href="#events" class="btn btn-outline-light btn-lg">See Events</a>
+</div>
+</header>
+  41
+<main>
+<section id="about" class="container py-5">
+<div class="row align-items-center g-4">
+<div class="col-md-6">
+<h2 class="section-title">About Us</h2>
+<p>CodeCraft is a student community that learns, builds and ships real websites.
+Members work on HTML5, CSS3, Bootstrap and Git through weekly sessions.</p>
+<ul class="list-unstyled">
+<li>&#10003; Beginner friendly sessions</li>
+<li>&#10003; Live coding and mini projects</li>
+<li>&#10003; Deploy your work on GitHub Pages</li>
+</ul>
+</div>
+<div class="col-md-6">
+<div class="code-box">
+<span class="c1">&lt;section</span>
+<span class="c2">class=</span><span class="c3">"club"</span>
+<span class="c1">&gt;</span><br>
+&nbsp;&nbsp;<span class="c1">&lt;h2&gt;</span>Learn. Build. Deploy.
+<span class="c1">&lt;/h2&gt;</span><br>
+<span class="c1">&lt;/section&gt;</span>
+</div>
+</div>
+</div>
+</section>
+  67
+<section id="learn" class="bg-light py-5">
+<div class="container">
+
+
+
+                                                                                                        Page 74
+<PARSED TEXT FOR PAGE: 75 / 80>
+Introduction to Web Technologies (26CSE0106)                              Practical File – B.E. (CSE), Batch 2026
+
+
+<h2 class="section-title text-center mb-4">What We Do</h2>
+<div class="row g-4">
+<article class="col-md-4"><div class="card feature h-100"><div class="card-body">
+<div class="icon i-html">H</div><h3 class="h5">HTML5</h3>
+<p>Semantic pages, forms and media.</p></div></div></article>
+<article class="col-md-4"><div class="card feature h-100"><div class="card-body">
+<div class="icon i-css">C</div><h3 class="h5">CSS3</h3>
+<p>Flexbox, animations and responsive design.</p></div></div></article>
+<article class="col-md-4"><div class="card feature h-100"><div class="card-body">
+<div class="icon i-bs">B</div><h3 class="h5">Bootstrap</h3>
+<p>Grid, components and mobile-first layouts.</p></div></div></article>
+</div>
+</div>
+</section>
+  84
+<section id="events" class="container py-5">
+<h2 class="section-title mb-4">Upcoming Events</h2>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead class="table-dark"><tr><th>Date</th><th>Event</th><th>Venue</th></tr></thead>
+<tbody>
+<tr><td>12 Dec</td><td>HTML and CSS Bootcamp</td><td>Lab 3, Block A</td></tr>
+<tr><td>19 Dec</td><td>Bootstrap Design Challenge</td><td>Seminar Hall</td></tr>
+<tr><td>06 Jan</td><td>Deploy with GitHub Pages</td><td>Lab 1, Block B</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+  98
+<section id="join" class="join py-5">
+<div class="container">
+<div class="row justify-content-center"><div class="col-md-7">
+<h2 class="section-title text-white text-center mb-4">Join CodeCraft</h2>
+<form class="card card-body p-4" action="#" method="post">
+<div class="mb-3"><label for="n" class="form-label">Full name</label>
+<input type="text" id="n" class="form-control" required minlength="3"></div>
+<div class="mb-3"><label for="e" class="form-label">Email</label>
+<input type="email" id="e" class="form-control" required></div>
+<div class="mb-3"><label for="y" class="form-label">Year</label>
+<select id="y" class="form-select" required>
+<option value="">Choose...</option><option>1st Year</option>
+<option>2nd Year</option><option>3rd Year</option></select></div>
+<button type="submit" class="btn btn-primary w-100">Register</button>
+</form>
+</div></div>
+</div>
+</section>
+</main>
+ 118
+<footer class="text-center text-white-50 py-3">
+&copy; 2026 CodeCraft | Chitkara University | Built with HTML5, CSS3 and Bootstrap
+</footer>
+ 122
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
