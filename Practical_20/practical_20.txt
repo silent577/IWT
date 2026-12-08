@@ -1,0 +1,1 @@
+Identify and correct the errors in a college website built with HTML5 and CSS3 (misaligned elements, non-working links, HTML and CSS errors) using Browser Developer Tools, and validate the corrected code
