@@ -1,0 +1,194 @@
+EXPERIMENT 21 — SOURCE CODE
+
+BEFORE OPTIMISATION – File: index.html
+   1   <!DOCTYPE html>
+   2   <html lang="en">
+   3   <head>
+   4   <meta charset="UTF-8">
+   5   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   6   <title>Tech Fest 2027</title>
+   7   <link rel="stylesheet" href="reset.css">
+   8   <link rel="stylesheet" href="layout.css">
+   9   <link rel="stylesheet" href="theme.css">
+  10   </head>
+  11   <body>
+  12   <header class="hero">
+  13     <img src="images/hero.png" alt="Tech Fest stage">
+  14     <h1>Tech Fest 2027</h1>
+  15     <p>Chitkara University | 12-14 March</p>
+  16   </header>
+  17   <main>
+  18     <section class="gallery">
+  19       <img src="images/event1.png" alt="Hackathon">
+  20       <img src="images/event2.png" alt="Robotics">
+  21       <img src="images/event3.png" alt="Gaming">
+  22       <img src="images/event4.png" alt="Workshop">
+  23     </section>
+  24   </main>
+  25   <footer>Register at fest@example.com</footer>
+  26   </body>
+  27   </html>
+
+
+BEFORE – File: reset.css
+   1   /* reset.css - the unoptimised version keeps comments and spaces */
+   2   * {
+   3       margin: 0;
+   4       padding: 0;
+   5       box-sizing: border-box;
+   6   }
+   7   body {
+   8       font-family: Arial, sans-serif;
+   9       background: #0d1b2a;
+  10       color: white;
+  11   }
+
+
+BEFORE – File: layout.css
+   1   /* layout.css */
+   2   .hero {
+   3       position: relative;
+   4       text-align: center;
+   5   }
+   6   .hero img {
+   7       width: 100%;
+   8       height: 320px;
+   9       object-fit: cover;
+  10   }
+  11   .hero h1 {
+  12       position: absolute;
+  13       top: 38%;
+  14       left: 0;
+  15       right: 0;
+  16       font-size: 3rem;
+  17   }
+  18   .hero p {
+  19       position: absolute;
+  20       top: 62%;
+  21       left: 0;
+  22       right: 0;
+  23   }
+
+
+
+                                                                                                          Page 63
+
+
+
+  24   .gallery {
+  25       display: grid;
+  26       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  27       gap: 12px;
+  28       padding: 16px;
+  29   }
+  30   .gallery img {
+  31       width: 100%;
+  32       height: 200px;
+  33       object-fit: cover;
+  34       border-radius: 8px;
+  35   }
+
+
+BEFORE – File: theme.css
+   1   /* theme.css */
+   2   footer {
+   3       text-align: center;
+   4       padding: 18px;
+   5       background: #1b263b;
+   6       color: #e0e1dd;
+   7   }
+   8   .hero h1 {
+   9       text-shadow: 0 2px 10px black;
+  10   }
+
+
+IMAGE OPTIMISATION – File: optimize_images.py
+   1   """optimize_images.py - resize and compress the event images (Pillow)."""
+   2   from PIL import Image
+   3
+   4   SIZES = {"hero": 1200, "event1": 640, "event2": 640, "event3": 640, "event4": 640}
+   5
+   6   for name, new_width in SIZES.items():
+   7       img = Image.open(f"before/images/{name}.png")              # original PNG
+   8       new_height = int(img.height * new_width / img.width)       # keep aspect ratio
+   9       img = img.resize((new_width, new_height), Image.LANCZOS)   # 1. resize
+  10
+  11       img.save(f"after/images/{name}.jpg", quality=72,           # 2. JPEG fallback
+  12                optimize=True, progressive=True)
+  13       img.save(f"after/images/{name}.webp", quality=70)          # 3. modern WebP
+  14       print(name, "optimised")
+
+
+AFTER OPTIMISATION – File: index.html
+   1   <!DOCTYPE html>
+   2   <html lang="en">
+   3   <head>
+   4   <meta charset="UTF-8">
+   5   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   6   <meta name="description"
+   7          content="Tech Fest 2027 at Chitkara University - hackathons and robotics.">
+   8   <title>Tech Fest 2027</title>
+   9   <link rel="preload" as="image" href="images/hero.webp">
+  10   <link rel="stylesheet" href="site.min.css">
+  11   </head>
+  12   <body>
+  13   <header class="hero">
+  14     <picture>
+  15       <source srcset="images/hero.webp" type="image/webp">
+  16       <img src="images/hero.jpg" alt="Tech Fest stage" width="1200" height="500">
+  17     </picture>
+  18     <h1>Tech Fest 2027</h1>
+  19     <p>Chitkara University | 12-14 March</p>
+  20   </header>
+  21   <main>
+  22     <section class="gallery">
+  23       <picture>
+  24          <source srcset="images/event1.webp" type="image/webp">
+  25          <img src="images/event1.jpg" alt="Hackathon" width="640" height="400"
+  26               loading="lazy">
+  27       </picture>
+  28       <picture>
+  29          <source srcset="images/event2.webp" type="image/webp">
+  30          <img src="images/event2.jpg" alt="Robotics" width="640" height="400"
+  31               loading="lazy">
+  32       </picture>
+
+
+
+                                                                                                         Page 64
+
+
+
+  33       <picture>
+  34         <source srcset="images/event3.webp" type="image/webp">
+  35         <img src="images/event3.jpg" alt="Gaming" width="640" height="400"
+  36              loading="lazy">
+  37       </picture>
+  38       <picture>
+  39         <source srcset="images/event4.webp" type="image/webp">
+  40         <img src="images/event4.jpg" alt="Workshop" width="640" height="400"
+  41              loading="lazy">
+  42       </picture>
+  43     </section>
+  44   </main>
+  45   <footer>Register at fest@example.com</footer>
+  46   </body>
+  47   </html>
+
+
+AFTER – File: site.min.css (reset + layout + theme merged and minified)
+   1   *{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0d1b2
+           a;color:#fff}.hero{position:relative;text-align:center}.hero
+           img{width:100%;height:320px;object-fit:cover}.hero
+           h1{position:absolute;top:38%;left:0;right:0;font-size:3rem;text-shadow:0 2px 10px
+           #000}.hero p{position:absolute;top:62%;left:0;right:0}.gallery{display:grid;grid-templ
+           ate-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:16px}.gallery
+           img{width:100%;height:200px;object-fit:cover;border-radius:8px}footer{text-align:cente
+           r;padding:18px;background:#1b263b;color:#e0e1dd}
+
+
+
+
+                                                                                                         Page 65
+
+Introduction to Web Technologies (26CSE0106)                                        Practical File – B.E. (CSE), Batch 2026
