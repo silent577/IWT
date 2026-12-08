@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Card - Box Model</title>
+
+</head>
+
+<style>
+body {
+font-family: Arial, Helvetica, sans-serif;
+background: #eceff1;
+margin: 0;
+padding: 30px;
+}
+.title { text-align: center; color: #263238; margin-bottom: 25px; }
+    8
+.cards { display: flex; justify-content: center; gap: 24px; }
+   10
+/* ----- Card: width, height, margin, padding, border, background ----- */
+.card {
+box-sizing: border-box;          /* width includes padding and border */
+width: 260px;
+min-height: 380px;
+margin: 10px;                    /* space outside the border */
+padding: 20px;                   /* space inside the border */
+background-color: #ffffff;
+border: 2px solid #cfd8dc;
+border-radius: 14px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+
+
+                                                                                                        Page 38
+<PARSED TEXT FOR PAGE: 39 / 80>
+Introduction to Web Technologies (26CSE0106)                             Practical File – B.E. (CSE), Batch 2026
+
+
+text-align: center;
+}
+.card.featured { border: 3px solid #ff7043; background: #fff8f5; }
+.card h2 { margin: 14px 0 8px; color: #37474f; font-size: 20px; }
+.card p { margin: 0 0 12px; color: #607d8b; font-size: 14px; line-height: 1.5; }
+.price   { font-size: 22px !important; font-weight: bold; color: #ff7043 !important; }
+  28
+.thumb { height: 110px; border-radius: 8px; }
+.web { background: linear-gradient(135deg, #42a5f5, #1565c0); }
+.app { background: linear-gradient(135deg, #ff8a65, #d84315); }
+.seo { background: linear-gradient(135deg, #66bb6a, #1b5e20); }
+  33
+.btn {
+display: inline-block;
+padding: 10px 26px;
+background: #263238;
+color: white;
+text-decoration: none;
+border-radius: 24px;
+}
+  42
+/* ----- box-sizing demonstration ----- */
+.demo { max-width: 700px; margin: 30px auto 0; }
+.box { width: 200px; padding: 20px; border: 5px solid #1565c0; margin-bottom: 14px;
+background: #bbdefb; font-size: 13px; }
+.cb { box-sizing: content-box; width: 200px; }
+.bb { box-sizing: border-box; width: 200px; background: #c8e6c9; border-color: #2e7d32; }
+
+
+
+
+                                                                                                        Page 39
+<PARSED TEXT FOR PAGE: 40 / 80>
+Introduction to Web Technologies (26CSE0106)                                Practical File – B.E. (CSE), Batch 2026
+</style>
+
+</head>
+<body>
+
+<h1 class="title">Our Services</h1>
+   11
+<section class="cards">
+<article class="card">
+<div class="thumb web"></div>
+<h2>Web Design</h2>
+<p>Responsive and modern websites built with HTML5, CSS3 and Bootstrap.</p>
+<p class="price">Rs. 4,999</p>
+<a href="#" class="btn">Order Now</a>
+</article>
+   20
+<article class="card featured">
+<div class="thumb app"></div>
+<h2>App Development</h2>
+<p>Cross-platform applications designed for speed and ease of use.</p>
+<p class="price">Rs. 9,999</p>
+<a href="#" class="btn">Order Now</a>
+</article>
+   28
+<article class="card">
+<div class="thumb seo"></div>
+<h2>SEO Optimization</h2>
+<p>Improve your search ranking with clean semantic markup and fast pages.</p>
+<p class="price">Rs. 2,999</p>
+<a href="#" class="btn">Order Now</a>
+</article>
+</section>
+   37
+<section class="demo">
+<h2>content-box versus border-box</h2>
+<div class="box cb">content-box: 200px + 20px padding + 5px border = 250px wide</div>
+<div class="box bb">border-box: padding and border are inside the 200px</div>
+</section>
+
+</body>
+</html>
