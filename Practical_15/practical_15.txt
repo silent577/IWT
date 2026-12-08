@@ -1,0 +1,1 @@
+Create a responsive news portal webpage using viewport units, relative units, breakpoints and media queries so that it works across mobile phones, tablets and desktops
