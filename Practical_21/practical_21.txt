@@ -1,0 +1,1 @@
+Test a responsive college event webpage on different screen sizes, identify compatibility issues and optimize its images, CSS and media resources to improve loading performance
